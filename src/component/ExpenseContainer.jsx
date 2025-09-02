@@ -11,7 +11,7 @@ function ExpenseContainer() {
   async function addExpense(title, amount) {
     setExpense([...Expense, { id: uid(), title, amount }])
     try {
-      const newExpense = await fetch("http://localhost:3030/post", {
+      const newExpense = await fetch("https://expensetracker-zmgt.onrender.com/post", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title, amount })
@@ -25,7 +25,7 @@ function ExpenseContainer() {
   }
  
     async function getExpenses() {
-    const response = await fetch("http://localhost:3030/get")
+    const response = await fetch("https://expensetracker-zmgt.onrender.com/get")
     const data = await response.json()
     setExpense(data)
   }
@@ -35,7 +35,7 @@ function ExpenseContainer() {
   }, [])
 
   async function deleteExpense(id) {
-    await fetch(`http://localhost:3030/delete/${id}`, {
+    await fetch(`https://expensetracker-zmgt.onrender.com/delete/${id}`, {
       method: "DELETE"
     })
     getExpenses()
